@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tahirovlar Soy Arşivi</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="intro-screen">
+        <video id="tree-video" autoplay muted playsinline style="width: 100%; height: 100%; object-fit: cover;">
+            <source src="fotolar/agacvideo.mp4" type="video/mp4">
+        </video>
+        <h1 class="intro-text" id="intro-title" style="display: none;">TAHİROVLAR</h1>
+    </div>
+
+    <div id="main-page" class="hidden">
+        <header class="hero-container">
+            <h1 class="main-title">Ailəmizin Soy Arşivi</h1>
+            <p class="sub-title">Tarixin Dərinliklərindən Gələn Köklü Nəsil</p>
+        </header>
+
+        <section class="main-menu">
+            <div class="card" onclick="showSection('names-page')">İsa Tahirov</div>
+        </section>
+
+        <section class="feedback-container">
+            <div class="feedback-content">
+                <p class="feedback-note">
+                    Fikirləriniz bizim üçün maraqlıdır, əlavə etmək istədiklərinizi bizə bildirin. 
+                    Fikirlərinizin necə dəyərləndiriliydiyini öyrənmək üçün isə aşağıya e-posta adresizi yazın. Təşəkkürlər.
+                </p>
+                <form action="https://formspree.io/f/mojjaawy" method="POST" id="feedbackForm">
+                    <textarea name="mesaj" placeholder="Fikirlərinizi buraya yazın..." required></textarea>
+                    
+                    <div class="input-group">
+                        <label class="optional-label">(İstəyə görə)</label>
+                        <input type="text" name="ad_soyad" placeholder="Adınız və Soyadınız">
+                    </div>
+
+                    <div class="input-group">
+                        <label class="optional-label">(İstəyə görə)</label>
+                        <input type="email" name="email" placeholder="E-posta adresiniz...">
+                    </div>
+                    
+                    <button type="submit">Göndər</button>
+                </form>
+            </div>
+        </section>
+    </div>
+
+    <div id="names-page" class="sub-page hidden">
+        <button id="back-btn" class="nav-btn-animated" style="left: 40px;"></button>
+        <button id="home-btn" class="nav-btn-animated" style="left: auto; right: 40px;">Ana Sayfa</button>
+        <h2 class="top-title">İsa Tahirov</h2>
+        <div class="search-box-container">
+            <input type="text" id="memberSearch" placeholder="Axtar..." onkeyup="globalSearch()">
+        </div>
+        <div class="grid-container" id="names-grid"></div>
+    </div>
+
+    <div id="member-detail-page" class="sub-page hidden">
+        <button class="nav-btn-animated" style="left: 40px;" onclick="showSection('names-page')">Geri Dön</button>
+        <h2 id="detail-name" class="top-title">İsim</h2>
+        <div class="main-menu">
+            <div class="card" onclick="toggleDetail('story')">Həyat Hekayəsi</div>
+            <div class="card" onclick="toggleDetail('photos')">Şəkillər</div>
+        </div>
+        <div id="detail-story" class="detail-content hidden">
+            <div class="detail-container-box">
+                <div class="story-body" id="story-text"></div>
+            </div>
+        </div>
+        <div id="detail-photos" class="detail-content hidden">
+            <div class="detail-container-box">
+                <div class="photo-grid-inner" id="member-photos"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="photo-modal" class="modal" onclick="closeModal()">
+        <span class="close-modal">&times;</span>
+        <img class="modal-content" id="modal-img">
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
