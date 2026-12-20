@@ -13,7 +13,7 @@ const familyTree = {
                             children: [
                                 { id: 'mels', name: 'Mels Tahirov', dates: '16.12.1939 - 07.06.2018', ata: 'Ələşrəf Tahirov', ana: 'Rübabə Tahirova', story: '...', photos: ['fotolar/mels.jpg'] },
                                 { id: 'camal', name: 'Camal Tahirov', dates: '01.07.1943 - 22.12.2022', ata: 'Ələşrəf Tahirov', ana: 'Rübabə Tahirova', story: '...', photos: [] },
-                                { id: 'kamal', name: 'Kamal Tahirov', dates: '31.12.1946 - 10.02.2004', ata: 'Ələşrəf Tahirov', ana: 'Rübabə Tahirova', story: '...', photos: ['fotolar/1.jpeg'] },
+                                { id: 'kamal', name: 'Kamal Tahirov', dates: '31.12.1946 - 10.02.2004', ata: 'Ələşrəf Tahirov', ana: 'R Tahirova', story: '...', photos: ['fotolar/1.jpeg'] },
                                 { id: 'mubariz', name: 'Mübariz Tahirov', dates: '01.06.1950 - 02.24.2019', ata: 'Ələşrəf Tahirov', ana: 'Rübabə Tahirova', story: '...', photos: [] },
                                 { id: 'ramiz', name: 'Ramiz Tahirov', dates: 'X', ata: 'Ələşrəf Tahirov', ana: 'Rübabə Tahirova', story: '...', photos: [] },
                                 { id: 'nizami', name: 'Nizami Tahirov', dates: 'X', ata: 'Ələşrəf Tahirov', ana: 'Rübabə Tahirova', story: '...', photos: [] },
