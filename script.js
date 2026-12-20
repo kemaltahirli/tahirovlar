@@ -212,28 +212,68 @@ function goBack() {
     }
 }
 
+function findPathToMember(targetId, node = familyTree, currentPath = []) {
+    const newPath = [...currentPath, node];
+    if (node.id === targetId) return newPath;
+    if (node.children) {
+        for (const child of node.children) {
+            const found = findPathToMember(targetId, child, newPath);
+            if (found) return found;
+        }
+    }
+    return null;
+}
+
 function globalSearch() {
-    let input = document.getElementById('memberSearch').value.toLowerCase();
+    const input = document.getElementById('memberSearch').value.trim().toLocaleLowerCase('az');
     if (input.length < 2) {
-        loadMembers(pathStack[pathStack.length - 1].children);
+        renderMembersGrid(pathStack[pathStack.length - 1].children || familyTree.children);
         return;
     }
-    let results = [];
+
+    const results = [];
     function searchRecursive(node) {
-        if (node.name.toLowerCase().includes(input)) results.push(node);
+        if (node.name.toLocaleLowerCase('az').includes(input)) results.push(node);
         if (node.children) node.children.forEach(child => searchRecursive(child));
     }
-    familyTree.children.forEach(child => searchRecursive(child));
+    searchRecursive(familyTree);
+
     const grid = document.getElementById('names-grid');
     grid.innerHTML = '';
+
+    if (results.length === 0) {
+        grid.innerHTML = '<p style="color: #FFB347; font-size: 1.1rem;">Nəticə tapılmadı.</p>';
+        return;
+    }
+
     results.forEach(m => {
         const div = document.createElement('div');
         div.className = 'grid-item';
-        div.onclick = () => showMemberDetail(m);
-        div.innerHTML = `<h3>${m.name}</h3><p>${m.dates || ''}</p>`;
+        div.onclick = () => {
+            if (clickTimer == null) {
+                clickTimer = setTimeout(() => {
+                    clickTimer = null;
+                    if (m.children && m.children.length > 0) {
+                        const fullPath = findPathToMember(m.id);
+                        if (fullPath) pathStack = fullPath;
+                        clearSearchInput();
+                        savePageState();
+                        loadMembers(m.children);
+                    } else {
+                        showMemberDetail(m);
+                    }
+                }, 333);
+            } else {
+                clearTimeout(clickTimer);
+                clickTimer = null;
+                showMemberDetail(m);
+            }
+        };
+        div.innerHTML = `<h3 class="member-name">${m.name}</h3><p class="member-dates">${m.dates || ''}</p><div class="member-parents-box" style="font-size: 0.8rem; line-height: 1.2; margin-top:5px;"><div>Ata: ${m.ata || '-'}</div><div>Ana: ${m.ana || '-'}</div></div>`;
         grid.appendChild(div);
     });
 }
+
 
 function fillMemberDetail(member) {
     document.getElementById('detail-name').innerText = member.name;
