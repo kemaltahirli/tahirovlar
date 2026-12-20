@@ -83,6 +83,45 @@ const familyTree = {
 
 let pathStack = [familyTree];
 let clickTimer = null;
+let introTransitionStarted = false;
+
+const STATE_KEY = 'tahirov_sayfa_durumu';
+
+let currentState = {
+    introDone: false,
+    section: 'main-page',
+    pathIds: [familyTree.id],
+    memberId: null,
+    detailTab: null
+};
+
+function savePageState() {
+    currentState.pathIds = pathStack.map(member => member.id);
+    try {
+        sessionStorage.setItem(STATE_KEY, JSON.stringify(currentState));
+    } catch (e) {}
+}
+
+function getSavedPageState() {
+    try {
+        const raw = sessionStorage.getItem(STATE_KEY);
+        return raw ? JSON.parse(raw) : null;
+    } catch (e) {
+        return null;
+    }
+}
+
+function findMemberById(id, node = familyTree) {
+    if (!id || !node) return null;
+    if (node.id === id) return node;
+    if (node.children) {
+        for (const child of node.children) {
+            const found = findMemberById(id, child);
+            if (found) return found;
+        }
+    }
+    return null;
+}
 
 function clearSearchInput() {
     const searchInput = document.getElementById('memberSearch');
@@ -92,6 +131,8 @@ function clearSearchInput() {
 function goToMain() {
     clearSearchInput();
     pathStack = [familyTree];
+    currentState.memberId = null;
+    currentState.detailTab = null;
     showSection('main-page');
     setTimeout(() => { loadMembers(familyTree.children); }, 400);
 }
@@ -99,6 +140,8 @@ function goToMain() {
 function updateNavigationButtons() {
     const backBtn = document.getElementById('back-btn');
     const homeBtn = document.getElementById('home-btn');
+    if (!backBtn || !homeBtn) return;
+
     if (pathStack.length === 1) {
         backBtn.innerText = "Ana Sayfa";
         backBtn.onclick = goToMain;
@@ -111,54 +154,70 @@ function updateNavigationButtons() {
     }
 }
 
+function renderMembersGrid(members) {
+    const grid = document.getElementById('names-grid');
+    if (!grid) return;
+
+    grid.innerHTML = '';
+    const lastParent = pathStack[pathStack.length - 1];
+    const topTitle = document.querySelector('.top-title');
+    if (topTitle) topTitle.innerText = lastParent.name;
+    updateNavigationButtons();
+
+    (members || []).forEach(member => {
+        const item = document.createElement('div');
+        item.className = 'grid-item';
+        item.onclick = () => {
+            if (clickTimer == null) {
+                clickTimer = setTimeout(() => {
+                    clickTimer = null;
+                    if (member.children && member.children.length > 0) {
+                        pathStack.push(member);
+                        savePageState();
+                        loadMembers(member.children);
+                    }
+                }, 333);
+            } else {
+                clearTimeout(clickTimer);
+                clickTimer = null;
+                showMemberDetail(member);
+            }
+        };
+        item.innerHTML = `<h3 class="member-name">${member.name}</h3><p class="member-dates">${member.dates || ''}</p><div class="member-parents-box" style="font-size: 0.8rem; line-height: 1.2; margin-top:5px;"><div>Ata: ${member.ata || '-'}</div><div>Ana: ${member.ana || '-'}</div></div>`;
+        grid.appendChild(item);
+    });
+}
+
 function loadMembers(members) {
     const grid = document.getElementById('names-grid');
     if (!grid) return;
     grid.classList.add('exit-animation');
     setTimeout(() => {
-        grid.innerHTML = '';
         grid.classList.remove('exit-animation');
         grid.classList.add('enter-animation');
-        const lastParent = pathStack[pathStack.length - 1];
-        document.querySelector('.top-title').innerText = lastParent.name;
-        updateNavigationButtons();
-        members.forEach(member => {
-            const item = document.createElement('div');
-            item.className = 'grid-item';
-            item.onclick = (e) => {
-                if (clickTimer == null) {
-                    clickTimer = setTimeout(() => {
-                        clickTimer = null;
-                        if (member.children && member.children.length > 0) {
-                            pathStack.push(member);
-                            loadMembers(member.children);
-                        }
-                    }, 333);
-                } else {
-                    clearTimeout(clickTimer);
-                    clickTimer = null;
-                    showMemberDetail(member);
-                }
-            };
-            item.innerHTML = `<h3 class="member-name">${member.name}</h3><p class="member-dates">${member.dates || ''}</p><div class="member-parents-box" style="font-size: 0.8rem; line-height: 1.2; margin-top:5px;"><div>Ata: ${member.ata || '-'}</div><div>Ana: ${member.ana || '-'}</div></div>`;
-            grid.appendChild(item);
-        });
+        renderMembersGrid(members);
         setTimeout(() => grid.classList.remove('enter-animation'), 500);
     }, 300);
 }
 
 function goBack() {
-    clearSearchInput(); 
+    clearSearchInput();
     if (pathStack.length > 1) {
         pathStack.pop();
+        savePageState();
         const lastParent = pathStack[pathStack.length - 1];
         loadMembers(lastParent.children || familyTree.children);
-    } else { goToMain(); }
+    } else {
+        goToMain();
+    }
 }
 
 function globalSearch() {
     let input = document.getElementById('memberSearch').value.toLowerCase();
-    if (input.length < 2) { loadMembers(pathStack[pathStack.length - 1].children); return; }
+    if (input.length < 2) {
+        loadMembers(pathStack[pathStack.length - 1].children);
+        return;
+    }
     let results = [];
     function searchRecursive(node) {
         if (node.name.toLowerCase().includes(input)) results.push(node);
@@ -176,16 +235,25 @@ function globalSearch() {
     });
 }
 
-function showMemberDetail(member) {
+function fillMemberDetail(member) {
     document.getElementById('detail-name').innerText = member.name;
     document.getElementById('story-text').innerText = member.story;
     const photoContainer = document.getElementById('member-photos');
     photoContainer.innerHTML = '';
     (member.photos || []).forEach(src => {
         const img = document.createElement('img');
-        img.src = src; img.onclick = function() { zoomPhoto(this); };
+        img.src = src;
+        img.onclick = function() { zoomPhoto(this); };
         photoContainer.appendChild(img);
     });
+}
+
+function showMemberDetail(member) {
+    fillMemberDetail(member);
+    document.getElementById('detail-story')?.classList.add('hidden');
+    document.getElementById('detail-photos')?.classList.add('hidden');
+    currentState.memberId = member.id;
+    currentState.detailTab = null;
     showSection('member-detail-page');
 }
 
@@ -193,6 +261,7 @@ function showCustomAlert(message, type = 'success') {
     const modal = document.getElementById('custom-alert-modal');
     const icon = document.getElementById('alert-icon');
     const msg = document.getElementById('alert-message');
+    if (!modal || !icon || !msg) return;
     msg.innerText = message;
     if (type === 'success') {
         icon.innerText = '✔';
@@ -216,11 +285,13 @@ function closeAlertModal() {
     }, 300);
 }
 
-let introTransitionStarted = false;
-
 function startIntroTitleSequence(instantSkip = false) {
     if (introTransitionStarted) return;
     introTransitionStarted = true;
+
+    currentState.introDone = true;
+    currentState.section = 'main-page';
+    savePageState();
 
     const treeVideo = document.getElementById('tree-video');
     const introTitle = document.getElementById('intro-title');
@@ -268,35 +339,15 @@ function skipIntroVideo() {
     startIntroTitleSequence(true);
 }
 
-window.addEventListener('load', () => {
-    loadMembers(familyTree.children);
-    const treeVideo = document.getElementById('tree-video');
-    const introTitle = document.getElementById('intro-title');
-    const introScreen = document.getElementById('intro-screen');
-   if (treeVideo) {
-        treeVideo.onended = function() {
-            startIntroTitleSequence(false);
-        };
-    }
-
-    document.getElementById('feedbackForm')?.addEventListener('submit', function(e) {
-        e.preventDefault();
-        fetch(this.action, {
-            method: 'POST',
-            body: new FormData(this),
-            headers: { 'Accept': 'application/json' }
-        }).then(response => {
-            if (response.ok) {
-                showCustomAlert('Fikirlərinizi bizimlə paylaşdığınız üçün təşəkkürlər. Ən qısa müddətdə cavablandırılacaq', 'success');
-                this.reset();
-            } else { 
-                showCustomAlert('Xəta baş verdi. Bir müddət gözləyin', 'error'); 
-            }
-        });
-    });
-});
-
 function showSection(sectionId) {
+    currentState.introDone = true;
+    currentState.section = sectionId;
+    if (sectionId !== 'member-detail-page') {
+        currentState.memberId = null;
+        currentState.detailTab = null;
+    }
+    savePageState();
+
     const pages = ['main-page', 'names-page', 'member-detail-page'];
     pages.forEach(p => {
         const el = document.getElementById(p);
@@ -323,38 +374,126 @@ function toggleDetail(type) {
     if (!target.classList.contains('hidden')) {
         target.classList.add('exit-animation');
         setTimeout(() => { target.classList.add('hidden'); target.classList.remove('exit-animation'); }, 300);
+        currentState.detailTab = null;
     } else {
-        if(other) { other.classList.add('hidden'); other.classList.remove('exit-animation'); }
+        if (other) { other.classList.add('hidden'); other.classList.remove('exit-animation'); }
         target.classList.remove('hidden');
         target.classList.add('enter-animation');
         setTimeout(() => target.classList.remove('enter-animation'), 500);
+        currentState.detailTab = type;
     }
+    savePageState();
 }
 
-function zoomPhoto(img) { 
+function zoomPhoto(img) {
     const modal = document.getElementById("photo-modal");
     const modalImg = document.getElementById("modal-img");
-    
-    modalImg.src = img.src; 
-    modal.style.display = "flex"; 
-    
-    // Küçük bir gecikme ile aydınlanma animasyonunu başlat
+
+    modalImg.src = img.src;
+    modal.style.display = "flex";
+
     setTimeout(() => {
         modal.classList.add("modal-fade-in");
         modalImg.classList.add("animate-fade");
     }, 10);
 }
 
-function closeModal() { 
+function closeModal() {
     const modal = document.getElementById("photo-modal");
     const modalImg = document.getElementById("modal-img");
-    
-    // Solma efekti ile kapat
+
     modal.classList.remove("modal-fade-in");
     modalImg.classList.remove("animate-fade");
-    
-    // Animasyon bittikten sonra display none yap ki tıkırtı olmasın
+
     setTimeout(() => {
         modal.style.display = "none";
-    }, 400); // CSS'teki 0.4s ile aynı süre
+    }, 400);
 }
+
+function restorePageState() {
+    const saved = getSavedPageState();
+    if (!saved || !saved.introDone) return false;
+
+    introTransitionStarted = true;
+    currentState = {
+        introDone: true,
+        section: saved.section || 'main-page',
+        pathIds: Array.isArray(saved.pathIds) && saved.pathIds.length > 0 ? saved.pathIds : [familyTree.id],
+        memberId: saved.memberId || null,
+        detailTab: saved.detailTab || null
+    };
+
+    const introScreen = document.getElementById('intro-screen');
+    const treeVideo = document.getElementById('tree-video');
+    if (treeVideo) {
+        treeVideo.pause();
+        treeVideo.style.display = 'none';
+    }
+    if (introScreen) {
+        introScreen.style.display = 'none';
+    }
+
+    const restoredStack = currentState.pathIds
+        .map(id => findMemberById(id))
+        .filter(Boolean);
+    pathStack = restoredStack.length > 0 ? restoredStack : [familyTree];
+
+    const lastParent = pathStack[pathStack.length - 1];
+    renderMembersGrid(lastParent.children || familyTree.children);
+
+    ['main-page', 'names-page', 'member-detail-page'].forEach(id => {
+        document.getElementById(id)?.classList.add('hidden');
+    });
+
+    let targetSection = currentState.section;
+    if (targetSection === 'member-detail-page') {
+        const member = findMemberById(currentState.memberId);
+        if (member) {
+            fillMemberDetail(member);
+            document.getElementById('detail-story')?.classList.add('hidden');
+            document.getElementById('detail-photos')?.classList.add('hidden');
+            if (currentState.detailTab === 'story') {
+                document.getElementById('detail-story')?.classList.remove('hidden');
+            } else if (currentState.detailTab === 'photos') {
+                document.getElementById('detail-photos')?.classList.remove('hidden');
+            }
+        } else {
+            targetSection = 'names-page';
+            currentState.section = 'names-page';
+        }
+    }
+
+    document.getElementById(targetSection)?.classList.remove('hidden');
+    savePageState();
+    return true;
+}
+
+const wasRestored = restorePageState();
+
+if (!wasRestored) {
+    renderMembersGrid(familyTree.children);
+    const treeVideo = document.getElementById('tree-video');
+    if (treeVideo) {
+        treeVideo.onended = function() {
+            startIntroTitleSequence(false);
+        };
+    }
+}
+
+document.getElementById('feedbackForm')?.addEventListener('submit', function(e) {
+    e.preventDefault();
+    fetch(this.action, {
+        method: 'POST',
+        body: new FormData(this),
+        headers: { 'Accept': 'application/json' }
+    }).then(response => {
+        if (response.ok) {
+            showCustomAlert('Fikirlərinizi bizimlə paylaşdığınız üçün təşəkkürlər. Ən qısa müddətdə cavablandırılacaq', 'success');
+            this.reset();
+        } else {
+            showCustomAlert('Xəta baş verdi. Bir müddət gözləyin', 'error');
+        }
+    }).catch(() => {
+        showCustomAlert('Bağlantı xətası baş verdi. İnternetinizi yoxlayın', 'error');
+    });
+});
