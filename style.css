@@ -328,51 +328,61 @@ body {
         padding: 12px !important;
         font-size: 0.95rem !important;
     }
-    .nav-btn-animated {
+      .nav-btn-animated {
         top: 10px !important;
         padding: 6px 12px !important;
         font-size: 0.75rem !important;
     }
-
-@media screen and (max-width: 480px) {
-    #skip-intro-btn {
-        right: 16px;
-        bottom: 18px;
-        padding: 9px 16px;
-        font-size: 0.82rem;
-    }
 }
-    #skip-intro-btn {
+
+/* BİLGİSAYAR VE GENEL GÖRÜNÜM - İNTROYU GEÇ BUTONU (Sağ Alt) */
+#skip-intro-btn {
     position: fixed;
-    left: 36px;
-    right: auto;
+    right: 32px;
     bottom: 32px;
+    left: auto;
     z-index: 10000;
-    min-width: 175px;
-    height: 54px;
-    padding: 0 24px;
+    min-width: 155px;
+    height: 48px;
+    padding: 0 22px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    white-space: nowrap;
     background: rgba(0, 0, 0, 0.72);
     color: #FFB347;
-    border: 1px solid rgba(255, 179, 71, 0.45);
-    border-radius: 14px;
+    border: 1px solid rgba(255, 179, 71, 0.5);
+    border-radius: 12px;
     font-family: 'Segoe UI', sans-serif;
-    font-size: 0.98rem;
+    font-size: 0.95rem;
     font-weight: 600;
-    letter-spacing: 0.6px;
+    letter-spacing: 0.5px;
     cursor: pointer;
     backdrop-filter: blur(10px);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
-    transition: all 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 
 #skip-intro-btn:hover {
-    transform: translateY(-6px);
+    transform: translateY(-4px);
     background: #FFB347;
     color: #000000;
     border-color: #FFB347;
-    box-shadow: 0 12px 24px rgba(255, 179, 71, 0.35);
+    box-shadow: 0 10px 24px rgba(255, 179, 71, 0.35);
 }
+
+/* TELEFON GÖRÜNÜMÜ - SAĞ ALTTA DAHA KİBAR BOYUT */
+@media screen and (max-width: 480px) {
+    #skip-intro-btn {
+        right: 16px;
+        bottom: calc(20px + env(safe-area-inset-bottom));
+        left: auto;
+        min-width: auto;
+        height: 42px;
+        padding: 0 18px;
+        font-size: 0.85rem;
+    }
+}
+
 }
