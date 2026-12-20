@@ -273,23 +273,11 @@ window.addEventListener('load', () => {
     const treeVideo = document.getElementById('tree-video');
     const introTitle = document.getElementById('intro-title');
     const introScreen = document.getElementById('intro-screen');
-    treeVideo.onended = function() {
-        treeVideo.style.transition = "opacity 1s ease";
-        treeVideo.style.opacity = "0";
-        setTimeout(() => {
-            treeVideo.style.display = "none";
-            introTitle.style.display = "block";
-            introTitle.style.animation = "introFade 2s ease-in-out forwards";
-            setTimeout(() => {
-                introScreen.style.transition = "opacity 0.8s ease";
-                introScreen.style.opacity = "0";
-                setTimeout(() => {
-                    introScreen.style.display = 'none';
-                    showSection('main-page');
-                }, 800);
-            }, 2500); 
-        }, 1000);
-    };
+   if (treeVideo) {
+        treeVideo.onended = function() {
+            startIntroTitleSequence(false);
+        };
+    }
 
     document.getElementById('feedbackForm')?.addEventListener('submit', function(e) {
         e.preventDefault();
