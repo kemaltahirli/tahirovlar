@@ -216,6 +216,58 @@ function closeAlertModal() {
     }, 300);
 }
 
+let introTransitionStarted = false;
+
+function startIntroTitleSequence(instantSkip = false) {
+    if (introTransitionStarted) return;
+    introTransitionStarted = true;
+
+    const treeVideo = document.getElementById('tree-video');
+    const introTitle = document.getElementById('intro-title');
+    const introScreen = document.getElementById('intro-screen');
+    const skipBtn = document.getElementById('skip-intro-btn');
+
+    if (skipBtn) skipBtn.style.display = 'none';
+
+    const showTitle = () => {
+        if (treeVideo) treeVideo.style.display = 'none';
+        if (introTitle) {
+            introTitle.style.display = 'block';
+            introTitle.style.animation = 'introFade 2s ease-in-out forwards';
+        }
+        setTimeout(() => {
+            if (introScreen) {
+                introScreen.style.transition = 'opacity 0.8s ease';
+                introScreen.style.opacity = '0';
+                setTimeout(() => {
+                    introScreen.style.display = 'none';
+                    showSection('main-page');
+                }, 800);
+            }
+        }, 2500);
+    };
+
+    if (!treeVideo) {
+        showTitle();
+        return;
+    }
+
+    treeVideo.pause();
+
+    if (instantSkip) {
+        treeVideo.style.display = 'none';
+        showTitle();
+    } else {
+        treeVideo.style.transition = 'opacity 1s ease';
+        treeVideo.style.opacity = '0';
+        setTimeout(showTitle, 1000);
+    }
+}
+
+function skipIntroVideo() {
+    startIntroTitleSequence(true);
+}
+
 window.addEventListener('load', () => {
     loadMembers(familyTree.children);
     const treeVideo = document.getElementById('tree-video');
