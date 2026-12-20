@@ -333,4 +333,39 @@ body {
         padding: 6px 12px !important;
         font-size: 0.75rem !important;
     }
+
+    #skip-intro-btn {
+    position: fixed;
+    right: 36px;
+    bottom: 32px;
+    z-index: 10000;
+    background: rgba(0, 0, 0, 0.72);
+    border: 1px solid rgba(255, 179, 71, 0.45);
+    color: #ffffff;
+    padding: 11px 22px;
+    border-radius: 10px;
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 0.95rem;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    backdrop-filter: blur(8px);
+    transition: all 0.3s ease;
+}
+
+#skip-intro-btn:hover {
+    background: #ffffff;
+    color: #000000;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 18px rgba(255, 255, 255, 0.25);
+}
+
+@media screen and (max-width: 480px) {
+    #skip-intro-btn {
+        right: 16px;
+        bottom: 18px;
+        padding: 9px 16px;
+        font-size: 0.82rem;
+    }
+}
 }
