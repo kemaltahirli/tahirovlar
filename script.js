@@ -38,11 +38,11 @@ const familyTree = {
                                 {
                                     id: 'kamal', name: 'Kamal Tahirov', dates: '31.12.1946 - 10.02.2004', ata: 'Ələşrəf Tahirov', ana: 'Rübabə Tahirova', story: '...', photos: ['fotolar/1.jpeg'],
                                     children: [
-                                        { id: 'kamal_1', name: 'Övlad 1', dates: 'X', ata: 'Kamal Tahirov', ana: 'X', story: '...', photos: [], children: [] },
-                                        { id: 'kamal_2', name: 'Övlad 2', dates: 'X', ata: 'Kamal Tahirov', ana: 'X', story: '...', photos: [], children: [] },
-                                        { id: 'kamal_3', name: 'Övlad 3', dates: 'X', ata: 'Kamal Tahirov', ana: 'X', story: '...', photos: [], children: [] },
-                                        { id: 'kamal_4', name: 'Övlad 4', dates: 'X', ata: 'Kamal Tahirov', ana: 'X', story: '...', photos: [], children: [] },
-                                        { id: 'kamal_5', name: 'Övlad 5', dates: 'X', ata: 'Kamal Tahirov', ana: 'X', story: '...', photos: [], children: [] }
+                                        { id: 'kamal_1', name: 'Cəmilə Novruzova', dates: 'X', ata: 'Kamal Tahirov', ana: 'Səkinə Tahirova', story: '...', photos: [], children: [] },
+                                        { id: 'kamal_2', name: 'Sahibə Şirəliyeva', dates: 'X', ata: 'Kamal Tahirov', ana: 'Səkinə Tahirova', story: '...', photos: [], children: [] },
+                                        { id: 'kamal_3', name: 'Gülnarə Tahirova', dates: 'X', ata: 'Kamal Tahirov', ana: 'Səkinə Tahirova', story: '...', photos: [], children: [] },
+                                        { id: 'kamal_4', name: 'Kəmaləddin Tahirov', dates: '26.06.1986', ata: 'Kamal Tahirov', ana: 'Səkinə Tahirova', story: '...', photos: [], children: [] },
+                                        { id: 'kamal_5', name: 'Niyaməddin Tahirov', dates: '13.12.1988', ata: 'Kamal Tahirov', ana: 'Səkinə Tahirova', story: '...', photos: [], children: [] }
                                     ]
                                 },
                                 {
