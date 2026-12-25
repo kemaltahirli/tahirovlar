@@ -627,6 +627,18 @@ document.addEventListener('DOMContentLoaded', () => {
     const nameInput = feedbackForm.querySelector('input[name="ad_soyad"]');
     const messageInput = feedbackForm.querySelector('textarea[name="mesaj"]');
 
+    const capitalizeEachWordFirstLetter = (text) => {
+        return text.replace(/(^|\s+)(\S)/g, (_, space, char) => {
+            return space + char.toLocaleUpperCase('az');
+        });
+    };
+
+    const capitalizeSentenceStarts = (text) => {
+        return text.replace(/(^\s*|\.\s+)(\S)/g, (_, prefix, char) => {
+            return prefix + char.toLocaleUpperCase('az');
+        });
+    };
+
     const clearErrorIfReady = () => {
         const hasName = nameInput && nameInput.value.trim().length > 0;
         const hasMessage = messageInput && messageInput.value.trim().length > 0;
@@ -635,8 +647,27 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     };
 
-    nameInput?.addEventListener('input', clearErrorIfReady);
-    messageInput?.addEventListener('input', clearErrorIfReady);
+    nameInput?.addEventListener('input', () => {
+        const start = nameInput.selectionStart;
+        const end = nameInput.selectionEnd;
+        const formatted = capitalizeEachWordFirstLetter(nameInput.value);
+        if (formatted !== nameInput.value) {
+            nameInput.value = formatted;
+            nameInput.setSelectionRange(start, end);
+        }
+        clearErrorIfReady();
+    });
+
+    messageInput?.addEventListener('input', () => {
+        const start = messageInput.selectionStart;
+        const end = messageInput.selectionEnd;
+        const formatted = capitalizeSentenceStarts(messageInput.value);
+        if (formatted !== messageInput.value) {
+            messageInput.value = formatted;
+            messageInput.setSelectionRange(start, end);
+        }
+        clearErrorIfReady();
+    });
 
     feedbackForm.addEventListener('submit', async (e) => {
         e.preventDefault();
