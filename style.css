@@ -422,3 +422,17 @@ body {
         font-size: 0.85rem;
     }
 }
+.site-footer {
+    width: 100%;
+    padding: 22px 16px;
+    margin-top: 40px;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    text-align: center;
+}
+
+.site-footer p {
+    margin: 0;
+    color: rgba(235, 235, 235, 0.78);
+    font-size: 0.9rem;
+    letter-spacing: 0.2px;
+}
