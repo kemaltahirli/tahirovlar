@@ -644,12 +644,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
         if (!hasName || !hasMessage) {
             e.preventDefault();
-            errorMsg.textContent = '⚠ Tələb Olunan Sahələri Doldurun!';
-            errorMsg.classList.remove('hidden');
-            if (!hasName) {
-                nameInput?.focus();
-            } else {
+
+            if (!hasMessage && hasName) {
+                errorMsg.textContent = '⚠ Fikirlərinizi yazmağı unutdunuz!';
+                errorMsg.classList.remove('hidden');
                 messageInput?.focus();
+            } else {
+                errorMsg.textContent = '⚠ Adınızı Yazmağı Unutdunuz';
+                errorMsg.classList.remove('hidden');
+                nameInput?.focus();
             }
             return;
         }
@@ -657,4 +660,3 @@ document.addEventListener('DOMContentLoaded', () => {
         errorMsg.classList.add('hidden');
     });
 });
-
