@@ -370,7 +370,6 @@ function globalSearch() {
     });
 }
 
-
 function fillMemberDetail(member) {
     document.getElementById('detail-name').innerText = member.name;
     document.getElementById('story-text').innerText = member.story;
@@ -590,8 +589,37 @@ function restorePageState() {
             document.getElementById('detail-photos')?.classList.add('hidden');
             if (currentState.detailTab === 'story') {
                 document.getElementById('detail-story')?.classList.remove('hidden');
+            } else if (currentState.detailTab === 'photos') {
+                document.getElementById('detail-photos')?.classList.remove('hidden');
+            }
+        } else {
+            targetSection = 'names-page';
+            currentState.section = 'names-page';
+        }
+    }
+
+    const targetEl = document.getElementById(targetSection);
+    if (targetEl) {
+        targetEl.classList.remove('hidden');
+    }
+
+    return true;
+}
 
 document.addEventListener('DOMContentLoaded', () => {
+    const restored = restorePageState();
+
+    if (!restored) {
+        renderMembersGrid(familyTree.children);
+        const treeVideo = document.getElementById('tree-video');
+        if (treeVideo) {
+            treeVideo.addEventListener('ended', () => {
+                startIntroTitleSequence(false);
+            });
+            treeVideo.play().catch(() => {});
+        }
+    }
+
     const feedbackForm = document.getElementById('feedbackForm');
     const errorMsg = document.getElementById('form-error-msg');
     if (!feedbackForm || !errorMsg) return;
@@ -629,3 +657,4 @@ document.addEventListener('DOMContentLoaded', () => {
         errorMsg.classList.add('hidden');
     });
 });
+
