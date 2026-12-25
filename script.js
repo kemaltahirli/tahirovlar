@@ -638,7 +638,7 @@ document.addEventListener('DOMContentLoaded', () => {
     nameInput?.addEventListener('input', clearErrorIfReady);
     messageInput?.addEventListener('input', clearErrorIfReady);
 
-        feedbackForm.addEventListener('submit', async (e) => {
+    feedbackForm.addEventListener('submit', async (e) => {
         e.preventDefault();
 
         const hasName = nameInput && nameInput.value.trim().length > 0;
@@ -690,3 +690,4 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         }
     });
+});
