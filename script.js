@@ -123,18 +123,18 @@ const familyTree = {
                         },
                         { id: 'calal', name: 'Calal Tahirov', dates: 'X', ata: 'İbrahim Tahirov', ana: 'Nəzəni Tahirova', story: '...', photos: [], children: [] },
                         {
-                            id: 'zinyet', name: 'Zinyət Nəcəfova', dates: 'X', ata: 'İbrahim Tahirov', ana: 'Nəzəni Tahirova', story: '...', photos: [],
+                            id: 'zinyet', name: 'Zinyət Tahirova (Nəcəfova)', dates: 'X', ata: 'İbrahim Tahirov', ana: 'Nəzəni Tahirova', story: '...', photos: [],
                             children: [
-                                { id: 'qenimet', name: 'Qənimət', dates: 'X', ata: 'Zinyət', ana: 'X', story: '...', photos: [] },
-                                { id: 'neymet', name: 'Neymət', dates: 'X', ata: 'Zinyət', ana: 'X', story: '...', photos: [] },
-                                { id: 'entiqe', name: 'Əntiqə', dates: 'X', ata: 'Zinyət', ana: 'X', story: '...', photos: [] },
-                                { id: 'mehliqe', name: 'Məhliqə', dates: 'X', ata: 'Zinyət', ana: 'X', story: '...', photos: [] },
-                                { id: 'tofiqe', name: 'Tofiqə', dates: 'X', ata: 'Zinyət', ana: 'X', story: '...', photos: [] },
-                                { id: 'agca', name: 'Ağça', dates: 'X', ata: 'Zinyət', ana: 'X', story: '...', photos: [] }
+                                { id: 'qenimet', name: 'Qənimət Nəcəfov', dates: 'X', ata: 'Zinyət', ana: 'X', story: '...', photos: [] },
+                                { id: 'neymet', name: 'Neymət Nəcəfov', dates: 'X', ata: 'Zinyət', ana: 'X', story: '...', photos: [] },
+                                { id: 'entiqe', name: 'Əntiqə Nəcəfova (X)', dates: 'X', ata: 'Zinyət', ana: 'X', story: '...', photos: [] },
+                                { id: 'mehliqe', name: 'Məhliqə Nəcəfova (Tahirova)', dates: 'X', ata: 'Zinyət', ana: 'X', story: '...', photos: [] },
+                                { id: 'tofiqe', name: 'Tofiqə Nəcəfova (X)', dates: 'X', ata: 'Zinyət', ana: 'X', story: '...', photos: [] },
+                                { id: 'agca', name: 'Ağça Nəcəfova (X)', dates: 'X', ata: 'Zinyət', ana: 'X', story: '...', photos: [] }
                             ]
                         },
                         {
-                            id: 'reqiye', name: 'Rəqiyə', dates: 'X', ata: 'İbrahim', ana: 'Nəzəni Tahirova', story: '...', photos: [],
+                            id: 'reqiye', name: 'Rəqiyə Tahirova (X)', dates: 'X', ata: 'İbrahim', ana: 'Nəzəni Tahirova', story: '...', photos: [],
                             children: [
                                 { id: 'yusuf', name: 'Yusuf', dates: 'X', ata: 'Rəqiyə', ana: 'X', story: '...', photos: [] },
                                 { id: 'yaqub', name: 'Yaqub', dates: 'X', ata: 'Rəqiyə', ana: 'X', story: '...', photos: [] },
@@ -164,15 +164,16 @@ const familyTree = {
                                         { id: 'habil', name: 'Habil Tahirov', dates: 'X', ata: 'Abdullah Tahirov', ana: 'X', story: '...', photos: [] }
                                     ]
                                 },
-                                { id: 'batum', name: 'Batum', dates: 'X', ata: 'Nəsrullah Tahirov', ana: 'X', story: '...', photos: [] },
-                                { id: 'xosqedem', name: 'Xoşqədəm', dates: 'X', ata: 'Nəsrullah Tahirov', ana: 'X', story: '...', photos: [] },
-                                { id: 'fatma', name: 'Fatma', dates: 'X', ata: 'Nəsrullah Tahirov', ana: 'X', story: '...', photos: [] },
-                                { id: 'gulbetin', name: 'Gülbətin', dates: 'X', ata: 'Nəsrullah Tahirov', ana: 'X', story: '...', photos: [] }
+                                { id: 'batum', name: 'Batum Tahirova (X)', dates: 'X', ata: 'Nəsrullah Tahirov', ana: 'X', story: '...', photos: [] },
+                                { id: 'xosqedem', name: 'Xoşqədəm Tahirova (X)', dates: 'X', ata: 'Nəsrullah Tahirov', ana: 'X', story: '...', photos: [] },
+                                { id: 'fatma', name: 'Fatma Tahirova (X)', dates: 'X', ata: 'Nəsrullah Tahirov', ana: 'X', story: '...', photos: [] },
+                                { id: 'gulbetin', name: 'Gülabətin Tahirova (X)', dates: 'X', ata: 'Nəsrullah Tahirov', ana: 'X', story: '...', photos: [] }
+                                { id: 'tamam', name: 'Tamam Tahirova (X)', dates: 'X', ata: 'Nəsrullah Tahirov', ana: 'X', story: '...', photos: [] }
                             ]
                         }
                     ]
                 },
-                { id: 'qumru', name: 'Qumru', dates: 'X', ata: 'Tahar', ana: 'X', story: '...', photos: [], children: [] }
+                { id: 'qumru', name: 'Qumru Tahirova', dates: 'X', ata: 'Tahar', ana: 'X', story: '...', photos: [], children: [] }
             ]
         }
     ]
