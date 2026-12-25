@@ -423,13 +423,11 @@ body {
     }
 }
 .site-footer {
-    clear: both;
     width: 100%;
-    padding: 20px 16px;
-    margin-top: 32px;
+    padding: 22px 16px;
+    margin-top: 40px;
     border-top: 1px solid rgba(255, 255, 255, 0.14);
     text-align: center;
-    background: transparent;
 }
 
 .site-footer p {
