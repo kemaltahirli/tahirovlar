@@ -677,7 +677,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             if (response.ok) {
                 feedbackForm.reset();
-                showCustomAlert('Fikirləriniz uğurla göndərildi! Təşəkkür edirik.', 'success');
+                showCustomAlert('Fikirləriniz uğurla göndərildi! Ən qısa zamanda dəyərləndirilərək cavablandırılacaqdır. Təşəkkür edirik.', 'success');
             } else {
                 showCustomAlert('Göndərim zamanı xəta baş verdi. Zəhmət olmasa yenidən cəhd edin.', 'error');
             }
