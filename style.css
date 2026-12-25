@@ -347,6 +347,15 @@ body {
     #feedbackForm button {
         padding: 12px !important;
         font-size: 0.95rem !important;
+        .form-error-text {
+    width: 100%;
+    margin: 0;
+    color: #ff4d4d;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-align: center;
+}
+
     }
       .nav-btn-animated {
         top: 10px !important;
