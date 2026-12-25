@@ -14,35 +14,35 @@ const familyTree = {
                                 {
                                     id: 'mels', name: 'Mels Tahirov', dates: '16.12.1939 - 07.06.2018', ata: 'Ələşrəf Tahirov', ana: 'Rübabə Tahirova', story: '...', photos: ['fotolar/mels.jpg'],
                                     children: [
-                                        { id: 'mels_1', name: 'Övlad 1', dates: 'X', ata: 'Mels Tahirov', ana: 'X', story: '...', photos: [], children: [] },
-                                        { id: 'mels_2', name: 'Övlad 2', dates: 'X', ata: 'Mels Tahirov', ana: 'X', story: '...', photos: [], children: [] },
-                                        { id: 'mels_3', name: 'Övlad 3', dates: 'X', ata: 'Mels Tahirov', ana: 'X', story: '...', photos: [], children: [] },
-                                        { id: 'mels_4', name: 'Övlad 4', dates: 'X', ata: 'Mels Tahirov', ana: 'X', story: '...', photos: [], children: [] },
-                                        { id: 'mels_5', name: 'Övlad 5', dates: 'X', ata: 'Mels Tahirov', ana: 'X', story: '...', photos: [], children: [] },
-                                        { id: 'mels_6', name: 'Övlad 6', dates: 'X', ata: 'Mels Tahirov', ana: 'X', story: '...', photos: [], children: [] },
-                                        { id: 'mels_7', name: 'Övlad 7', dates: 'X', ata: 'Mels Tahirov', ana: 'X', story: '...', photos: [], children: [] },
-                                        { id: 'mels_8', name: 'Övlad 8', dates: 'X', ata: 'Mels Tahirov', ana: 'X', story: '...', photos: [], children: [] }
+                                        { id: 'mels_1', name: 'İntiqam Tahirov', dates: 'X', ata: 'Mels Tahirov', ana: 'X', story: '...', photos: [], children: [] },
+                                        { id: 'mels_2', name: 'İntizam Tahirov', dates: 'X', ata: 'Mels Tahirov', ana: 'X', story: '...', photos: [], children: [] },
+                                        { id: 'mels_3', name: 'Tahir Tahirov', dates: 'X', ata: 'Mels Tahirov', ana: 'X', story: '...', photos: [], children: [] },
+                                        { id: 'mels_4', name: 'Ələşrəf Tahirov', dates: 'X', ata: 'Mels Tahirov', ana: 'X', story: '...', photos: [], children: [] },
+                                        { id: 'mels_5', name: 'Rəşadət Tahirov', dates: 'X', ata: 'Mels Tahirov', ana: 'X', story: '...', photos: [], children: [] },
+                                        { id: 'mels_6', name: 'Mətanət Tahirova (Ələkbərova)', dates: 'X', ata: 'Mels Tahirov', ana: 'X', story: '...', photos: [], children: [] },
+                                        { id: 'mels_7', name: 'Lətafət Tahirov (X)', dates: 'X', ata: 'Mels Tahirov', ana: 'X', story: '...', photos: [], children: [] },
+                                        { id: 'mels_8', name: 'Gülafət Tahirova (Əliyeva)', dates: 'X', ata: 'Mels Tahirov', ana: 'X', story: '...', photos: [], children: [] }
                                     ]
                                 },
                                 {
                                     id: 'camal', name: 'Camal Tahirov', dates: '01.07.1943 - 22.12.2022', ata: 'Ələşrəf Tahirov', ana: 'Rübabə Tahirova', story: '...', photos: [],
                                     children: [
-                                        { id: 'camal_1', name: 'Övlad 1', dates: 'X', ata: 'Camal Tahirov', ana: 'X', story: '...', photos: [], children: [] },
-                                        { id: 'camal_2', name: 'Övlad 2', dates: 'X', ata: 'Camal Tahirov', ana: 'X', story: '...', photos: [], children: [] },
-                                        { id: 'camal_3', name: 'Övlad 3', dates: 'X', ata: 'Camal Tahirov', ana: 'X', story: '...', photos: [], children: [] },
-                                        { id: 'camal_4', name: 'Övlad 4', dates: 'X', ata: 'Camal Tahirov', ana: 'X', story: '...', photos: [], children: [] },
-                                        { id: 'camal_5', name: 'Övlad 5', dates: 'X', ata: 'Camal Tahirov', ana: 'X', story: '...', photos: [], children: [] },
-                                        { id: 'camal_6', name: 'Övlad 6', dates: 'X', ata: 'Camal Tahirov', ana: 'X', story: '...', photos: [], children: [] }
+                                        { id: 'camal_1', name: 'Nicat Tahirov', dates: 'X', ata: 'Camal Tahirov', ana: 'X', story: '...', photos: [], children: [] },
+                                        { id: 'camal_2', name: 'Calal Tahirov', dates: 'X', ata: 'Camal Tahirov', ana: 'X', story: '...', photos: [], children: [] },
+                                        { id: 'camal_3', name: 'Rəqibə Tahirova (X)', dates: 'X', ata: 'Camal Tahirov', ana: 'X', story: '...', photos: [], children: [] },
+                                        { id: 'camal_4', name: 'Sücahət Tahirova (X)', dates: 'X', ata: 'Camal Tahirov', ana: 'X', story: '...', photos: [], children: [] },
+                                        { id: 'camal_5', name: 'Aynur Tahirova (X)', dates: 'X', ata: 'Camal Tahirov', ana: 'X', story: '...', photos: [], children: [] },
+                                        { id: 'camal_6', name: 'Nəzəni Tahirova (X)', dates: 'X', ata: 'Camal Tahirov', ana: 'X', story: '...', photos: [], children: [] }
                                     ]
                                 },
                                 {
                                     id: 'kamal', name: 'Kamal Tahirov', dates: '31.12.1946 - 10.02.2004', ata: 'Ələşrəf Tahirov', ana: 'Rübabə Tahirova', story: '...', photos: ['fotolar/1.jpeg'],
                                     children: [
-                                        { id: 'kamal_1', name: 'Cəmilə Novruzova', dates: 'X', ata: 'Kamal Tahirov', ana: 'Səkinə Tahirova', story: '...', photos: [], children: [] },
-                                        { id: 'kamal_2', name: 'Sahibə Şirəliyeva', dates: 'X', ata: 'Kamal Tahirov', ana: 'Səkinə Tahirova', story: '...', photos: [], children: [] },
-                                        { id: 'kamal_3', name: 'Gülnarə Tahirova', dates: 'X', ata: 'Kamal Tahirov', ana: 'Səkinə Tahirova', story: '...', photos: [], children: [] },
-                                        { id: 'kamal_4', name: 'Kəmaləddin Tahirov', dates: '26.06.1986', ata: 'Kamal Tahirov', ana: 'Səkinə Tahirova', story: '...', photos: [], children: [] },
-                                        { id: 'kamal_5', name: 'Niyaməddin Tahirov', dates: '13.12.1988', ata: 'Kamal Tahirov', ana: 'Səkinə Tahirova', story: '...', photos: [], children: [] }
+                                        { id: 'kamal_1', name: 'Kəmaləddin Tahirov', dates: '26.06.1986', ata: 'Kamal Tahirov', ana: 'Səkinə Tahirova', story: '...', photos: [], children: [] },
+                                        { id: 'kamal_2', name: 'Niyaməddin Tahirov', dates: '13.12.1988', ata: 'Kamal Tahirov', ana: 'Səkinə Tahirova', story: '...', photos: [], children: [] },
+                                        { id: 'kamal_3', name: 'Cəmilə Tahirova (Novruzova)', dates: '29.08.1980', ata: 'Kamal Tahirov', ana: 'Səkinə Tahirova', story: '...', photos: [], children: [] },
+                                        { id: 'kamal_4', name: 'Sahibə Tahirova (Şirəliyeva)', dates: '25.01.1982', ata: 'Kamal Tahirov', ana: 'Səkinə Tahirova', story: '...', photos: [], children: [] },
+                                        { id: 'kamal_5', name: 'Gülnarə Tahirova', dates: '24.07.1983', ata: 'Kamal Tahirov', ana: 'Səkinə Tahirova', story: '...', photos: [], children: [] }
                                     ]
                                 },
                                 {
