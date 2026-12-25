@@ -633,3 +633,41 @@ document.getElementById('feedbackForm')?.addEventListener('submit', function(e) 
         showCustomAlert('Bağlantı xətası baş verdi. İnternetinizi yoxlayın', 'error');
     });
 });
+document.addEventListener('DOMContentLoaded', () => {
+    const feedbackForm = document.getElementById('feedbackForm');
+    const errorMsg = document.getElementById('form-error-msg');
+    if (!feedbackForm || !errorMsg) return;
+
+    const nameInput = feedbackForm.querySelector('input[name="ad_soyad"]');
+    const messageInput = feedbackForm.querySelector('textarea[name="mesaj"]');
+
+    const clearErrorIfReady = () => {
+        const hasName = nameInput && nameInput.value.trim().length > 0;
+        const hasMessage = messageInput && messageInput.value.trim().length > 0;
+        if (hasName && hasMessage) {
+            errorMsg.classList.add('hidden');
+        }
+    };
+
+    nameInput?.addEventListener('input', clearErrorIfReady);
+    messageInput?.addEventListener('input', clearErrorIfReady);
+
+    feedbackForm.addEventListener('submit', (e) => {
+        const hasName = nameInput && nameInput.value.trim().length > 0;
+        const hasMessage = messageInput && messageInput.value.trim().length > 0;
+
+        if (!hasName || !hasMessage) {
+            e.preventDefault();
+            errorMsg.textContent = 'Zorunlu alanları doldurunuz';
+            errorMsg.classList.remove('hidden');
+            if (!hasName) {
+                nameInput?.focus();
+            } else {
+                messageInput?.focus();
+            }
+            return;
+        }
+
+        errorMsg.classList.add('hidden');
+    });
+});
