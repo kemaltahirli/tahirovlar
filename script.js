@@ -644,7 +644,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         if (!hasName || !hasMessage) {
             e.preventDefault();
-            errorMsg.textContent = '⚠ Zorunlu alanları doldurunuz';
+            errorMsg.textContent = '⚠ Tələb Olunan Sahələri Doldurun!';
             errorMsg.classList.remove('hidden');
             if (!hasName) {
                 nameInput?.focus();
