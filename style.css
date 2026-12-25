@@ -104,12 +104,13 @@ body {
 /* İLETİŞİM ALANI TASARIMI */
 .feedback-container {
     margin-top: 150px;
-    padding: 80px 20px;
+    padding: 80px 20px 0;
     background: rgba(0, 0, 0, 0.4);
     border-top: 1px solid rgba(255, 179, 71, 0.2);
     backdrop-filter: blur(10px);
     display: flex;
-    justify-content: center;
+    flex-direction: column;
+    align-items: center;
 }
 
 .feedback-content {
@@ -345,7 +346,7 @@ body {
     }
     .feedback-container {
         margin-top: 250px !important; 
-        padding: 40px 20px !important;
+        padding: 40px 20px 0 !important;
     }
     .feedback-note {
         font-size: 0.75rem !important; 
@@ -426,9 +427,9 @@ body {
     clear: both;
     width: 100%;
     padding: 20px 16px;
-    margin-top: 32px;
+    margin-top: 64px;
     border-top: 1px solid rgba(255, 255, 255, 0.14);
-    background: rgba(8, 8, 10, 0.88);
+    background: transparent;
     text-align: center;
 }
 
@@ -438,4 +439,3 @@ body {
     font-size: 0.9rem;
     letter-spacing: 0.2px;
 }
-
