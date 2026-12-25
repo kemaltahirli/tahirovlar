@@ -650,7 +650,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 errorMsg.classList.remove('hidden');
                 messageInput?.focus();
             } else {
-                errorMsg.textContent = '⚠ Adınızı Yazmağı Unutdunuz';
+                errorMsg.textContent = '⚠ Adınızı Yazmağı Unutdunuz!';
                 errorMsg.classList.remove('hidden');
                 nameInput?.focus();
             }
