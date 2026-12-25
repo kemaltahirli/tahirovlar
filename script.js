@@ -590,49 +590,7 @@ function restorePageState() {
             document.getElementById('detail-photos')?.classList.add('hidden');
             if (currentState.detailTab === 'story') {
                 document.getElementById('detail-story')?.classList.remove('hidden');
-            } else if (currentState.detailTab === 'photos') {
-                document.getElementById('detail-photos')?.classList.remove('hidden');
-            }
-        } else {
-            targetSection = 'names-page';
-            currentState.section = 'names-page';
-        }
-    }
 
-    document.getElementById(targetSection)?.classList.remove('hidden');
-    savePageState();
-    return true;
-}
-
-const wasRestored = restorePageState();
-
-if (!wasRestored) {
-    renderMembersGrid(familyTree.children);
-    const treeVideo = document.getElementById('tree-video');
-    if (treeVideo) {
-        treeVideo.onended = function() {
-            startIntroTitleSequence(false);
-        };
-    }
-}
-
-document.getElementById('feedbackForm')?.addEventListener('submit', function(e) {
-    e.preventDefault();
-    fetch(this.action, {
-        method: 'POST',
-        body: new FormData(this),
-        headers: { 'Accept': 'application/json' }
-    }).then(response => {
-        if (response.ok) {
-            showCustomAlert('Fikirlərinizi bizimlə paylaşdığınız üçün təşəkkürlər. Ən qısa müddətdə cavablandırılacaq', 'success');
-            this.reset();
-        } else {
-            showCustomAlert('Xəta baş verdi. Bir müddət gözləyin', 'error');
-        }
-    }).catch(() => {
-        showCustomAlert('Bağlantı xətası baş verdi. İnternetinizi yoxlayın', 'error');
-    });
-});
 document.addEventListener('DOMContentLoaded', () => {
     const feedbackForm = document.getElementById('feedbackForm');
     const errorMsg = document.getElementById('form-error-msg');
@@ -658,7 +616,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         if (!hasName || !hasMessage) {
             e.preventDefault();
-            errorMsg.textContent = 'Zorunlu alanları doldurunuz';
+            errorMsg.textContent = '⚠ Zorunlu alanları doldurunuz';
             errorMsg.classList.remove('hidden');
             if (!hasName) {
                 nameInput?.focus();
