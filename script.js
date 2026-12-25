@@ -167,9 +167,7 @@ const familyTree = {
                                 { id: 'batum', name: 'Batum Tahirova (X)', dates: 'X', ata: 'Nəsrullah Tahirov', ana: 'X', story: '...', photos: [] },
                                 { id: 'xosqedem', name: 'Xoşqədəm Tahirova (X)', dates: 'X', ata: 'Nəsrullah Tahirov', ana: 'X', story: '...', photos: [] },
                                 { id: 'fatma', name: 'Fatma Tahirova (X)', dates: 'X', ata: 'Nəsrullah Tahirov', ana: 'X', story: '...', photos: [] },
-                                { id: 'gulbetin', name: 'Gülabətin Tahirova (X)', dates: 'X', ata: 'Nəsrullah Tahirov', ana: 'X', story: '...', photos: [] }
-                                { id: 'tamam', name: 'Tamam Tahirova (X)', dates: 'X', ata: 'Nəsrullah Tahirov', ana: 'X', story: '...', photos: [] }
-                            ]
+                                { id: 'gulbetin', name: 'Gülabətin Tahirova (X)', dates: 'X', ata: 'Nəsrullah Tahirov', ana: 'X', story: '...', photos: [] }                            ]
                         }
                     ]
                 },
