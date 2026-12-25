@@ -638,19 +638,19 @@ document.addEventListener('DOMContentLoaded', () => {
     nameInput?.addEventListener('input', clearErrorIfReady);
     messageInput?.addEventListener('input', clearErrorIfReady);
 
-    feedbackForm.addEventListener('submit', (e) => {
+        feedbackForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+
         const hasName = nameInput && nameInput.value.trim().length > 0;
         const hasMessage = messageInput && messageInput.value.trim().length > 0;
 
         if (!hasName || !hasMessage) {
-            e.preventDefault();
-
             if (!hasMessage && hasName) {
                 errorMsg.textContent = '⚠ Fikirlərinizi yazmağı unutdunuz!';
                 errorMsg.classList.remove('hidden');
                 messageInput?.focus();
             } else {
-                errorMsg.textContent = '⚠ Adınızı Yazmağı Unutdunuz!';
+                errorMsg.textContent = '⚠ Adınızı Yazmağı Unutdunuz';
                 errorMsg.classList.remove('hidden');
                 nameInput?.focus();
             }
@@ -658,5 +658,35 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         errorMsg.classList.add('hidden');
+
+        const submitBtn = feedbackForm.querySelector('button[type="submit"]');
+        const originalBtnText = submitBtn ? submitBtn.textContent : 'Göndər';
+        if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Göndərilir...';
+        }
+
+        try {
+            const response = await fetch(feedbackForm.action, {
+                method: feedbackForm.method || 'POST',
+                body: new FormData(feedbackForm),
+                headers: {
+                    'Accept': 'application/json'
+                }
+            });
+
+            if (response.ok) {
+                feedbackForm.reset();
+                showCustomAlert('Fikirləriniz uğurla göndərildi! Təşəkkür edirik.', 'success');
+            } else {
+                showCustomAlert('Göndərim zamanı xəta baş verdi. Zəhmət olmasa yenidən cəhd edin.', 'error');
+            }
+        } catch (err) {
+            showCustomAlert('İnternet bağlantısını yoxlayın və yenidən cəhd edin.', 'error');
+        } finally {
+            if (submitBtn) {
+                submitBtn.disabled = false;
+                submitBtn.textContent = originalBtnText;
+            }
+        }
     });
-});
