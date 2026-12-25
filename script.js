@@ -48,74 +48,74 @@ const familyTree = {
                                 {
                                     id: 'mubariz', name: 'Mübariz Tahirov', dates: '01.06.1950 - 02.24.2019', ata: 'Ələşrəf Tahirov', ana: 'Rübabə Tahirova', story: '...', photos: [],
                                     children: [
-                                        { id: 'mubariz_1', name: 'Övlad 1', dates: 'X', ata: 'Mübariz Tahirov', ana: 'X', story: '...', photos: [], children: [] },
-                                        { id: 'mubariz_2', name: 'Övlad 2', dates: 'X', ata: 'Mübariz Tahirov', ana: 'X', story: '...', photos: [], children: [] },
-                                        { id: 'mubariz_3', name: 'Övlad 3', dates: 'X', ata: 'Mübariz Tahirov', ana: 'X', story: '...', photos: [], children: [] },
-                                        { id: 'mubariz_4', name: 'Övlad 4', dates: 'X', ata: 'Mübariz Tahirov', ana: 'X', story: '...', photos: [], children: [] },
-                                        { id: 'mubariz_5', name: 'Övlad 5', dates: 'X', ata: 'Mübariz Tahirov', ana: 'X', story: '...', photos: [], children: [] }
+                                        { id: 'mubariz_1', name: 'Cəsarət Tahirov', dates: 'X', ata: 'Mübariz Tahirov', ana: 'X', story: '...', photos: [], children: [] },
+                                        { id: 'mubariz_2', name: 'Səxavət Tahirov', dates: 'X', ata: 'Mübariz Tahirov', ana: 'X', story: '...', photos: [], children: [] },
+                                        { id: 'mubariz_3', name: 'Ruhəngiz Tahirova (X)', dates: 'X', ata: 'Mübariz Tahirov', ana: 'X', story: '...', photos: [], children: [] },
+                                        { id: 'mubariz_4', name: 'Gülputa Tahirova (X)', dates: 'X', ata: 'Mübariz Tahirov', ana: 'X', story: '...', photos: [], children: [] },
+                                        { id: 'mubariz_5', name: 'Firəngiz Tahirova (X)', dates: 'X', ata: 'Mübariz Tahirov', ana: 'X', story: '...', photos: [], children: [] }
                                     ]
                                 },
                                 {
                                     id: 'ramiz', name: 'Ramiz Tahirov', dates: 'X', ata: 'Ələşrəf Tahirov', ana: 'Rübabə Tahirova', story: '...', photos: [],
                                     children: [
-                                        { id: 'ramiz_1', name: 'Övlad 1', dates: 'X', ata: 'Ramiz Tahirov', ana: 'X', story: '...', photos: [], children: [] },
-                                        { id: 'ramiz_2', name: 'Övlad 2', dates: 'X', ata: 'Ramiz Tahirov', ana: 'X', story: '...', photos: [], children: [] },
-                                        { id: 'ramiz_3', name: 'Övlad 3', dates: 'X', ata: 'Ramiz Tahirov', ana: 'X', story: '...', photos: [], children: [] }
+                                        { id: 'ramiz_1', name: 'Ramil Tahirova', dates: 'X', ata: 'Ramiz Tahirov', ana: 'X', story: '...', photos: [], children: [] },
+                                        { id: 'ramiz_2', name: 'Rəşad Tahirov', dates: 'X', ata: 'Ramiz Tahirov', ana: 'X', story: '...', photos: [], children: [] },
+                                        { id: 'ramiz_3', name: 'Səbinə Tahirova', dates: 'X', ata: 'Ramiz Tahirov', ana: 'X', story: '...', photos: [], children: [] }
                                     ]
                                 },
                                 {
                                     id: 'nizami', name: 'Nizami Tahirov', dates: 'X', ata: 'Ələşrəf Tahirov', ana: 'Rübabə Tahirova', story: '...', photos: [],
                                     children: [
-                                        { id: 'nizami_1', name: 'Övlad 1', dates: 'X', ata: 'Nizami Tahirov', ana: 'X', story: '...', photos: [], children: [] },
-                                        { id: 'nizami_2', name: 'Övlad 2', dates: 'X', ata: 'Nizami Tahirov', ana: 'X', story: '...', photos: [], children: [] },
-                                        { id: 'nizami_3', name: 'Övlad 3', dates: 'X', ata: 'Nizami Tahirov', ana: 'X', story: '...', photos: [], children: [] },
-                                        { id: 'nizami_4', name: 'Övlad 4', dates: 'X', ata: 'Nizami Tahirov', ana: 'X', story: '...', photos: [], children: [] }
+                                        { id: 'nizami_1', name: 'Şahin Tahirov', dates: 'X', ata: 'Nizami Tahirov', ana: 'X', story: '...', photos: [], children: [] },
+                                        { id: 'nizami_2', name: 'Anar Tahirov', dates: 'X', ata: 'Nizami Tahirov', ana: 'X', story: '...', photos: [], children: [] },
+                                        { id: 'nizami_3', name: 'Könül Tahirova (X)', dates: 'X', ata: 'Nizami Tahirov', ana: 'X', story: '...', photos: [], children: [] },
+                                        { id: 'nizami_4', name: 'Günay Tahirova (X)', dates: 'X', ata: 'Nizami Tahirov', ana: 'X', story: '...', photos: [], children: [] }
                                     ]
                                 },
                                 {
                                     id: 'bextiyar', name: 'Bəxtiyar Tahirov', dates: 'X', ata: 'Ələşrəf Tahirov', ana: 'Rübabə Tahirova', story: '...', photos: [],
                                     children: [
-                                        { id: 'bextiyar_1', name: 'Övlad 1', dates: 'X', ata: 'Bəxtiyar Tahirov', ana: 'X', story: '...', photos: [], children: [] },
-                                        { id: 'bextiyar_2', name: 'Övlad 2', dates: 'X', ata: 'Bəxtiyar Tahirov', ana: 'X', story: '...', photos: [], children: [] }
+                                        { id: 'bextiyar_1', name: 'Elməddin Tahirov', dates: 'X', ata: 'Bəxtiyar Tahirov', ana: 'X', story: '...', photos: [], children: [] },
+                                        { id: 'bextiyar_2', name: 'Rəqiyyə Tahirova (X)', dates: 'X', ata: 'Bəxtiyar Tahirov', ana: 'X', story: '...', photos: [], children: [] }
                                     ]
                                 },
                                 {
                                     id: 'etibar', name: 'Ehtibar Tahirov', dates: '17.09.1958', ata: 'Ələşrəf Tahirov', ana: 'Rübabə Tahirova', story: '...', photos: [],
                                     children: [
-                                        { id: 'etibar_1', name: 'Övlad 1', dates: 'X', ata: 'Ehtibar Tahirov', ana: 'X', story: '...', photos: [], children: [] },
-                                        { id: 'etibar_2', name: 'Övlad 2', dates: 'X', ata: 'Ehtibar Tahirov', ana: 'X', story: '...', photos: [], children: [] },
-                                        { id: 'etibar_3', name: 'Övlad 3', dates: 'X', ata: 'Ehtibar Tahirov', ana: 'X', story: '...', photos: [], children: [] },
-                                        { id: 'etibar_4', name: 'Övlad 4', dates: 'X', ata: 'Ehtibar Tahirov', ana: 'X', story: '...', photos: [], children: [] },
-                                        { id: 'etibar_5', name: 'Övlad 5', dates: 'X', ata: 'Ehtibar Tahirov', ana: 'X', story: '...', photos: [], children: [] },
-                                        { id: 'etibar_6', name: 'Övlad 6', dates: 'X', ata: 'Ehtibar Tahirov', ana: 'X', story: '...', photos: [], children: [] },
-                                        { id: 'etibar_7', name: 'Övlad 7', dates: 'X', ata: 'Ehtibar Tahirov', ana: 'X', story: '...', photos: [], children: [] }
+                                        { id: 'etibar_1', name: 'Nail Tahirov', dates: 'X', ata: 'Ehtibar Tahirov', ana: 'X', story: '...', photos: [], children: [] },
+                                        { id: 'etibar_2', name: 'Şəfaqət Tahirova (X)', dates: 'X', ata: 'Ehtibar Tahirov', ana: 'X', story: '...', photos: [], children: [] },
+                                        { id: 'etibar_3', name: 'Rahibə Tahirova (X)', dates: 'X', ata: 'Ehtibar Tahirov', ana: 'X', story: '...', photos: [], children: [] },
+                                        { id: 'etibar_4', name: 'Nahidə Tahirova (X)', dates: 'X', ata: 'Ehtibar Tahirov', ana: 'X', story: '...', photos: [], children: [] },
+                                        { id: 'etibar_5', name: 'Fərqanə Tahirova (X)', dates: 'X', ata: 'Ehtibar Tahirov', ana: 'X', story: '...', photos: [], children: [] },
+                                        { id: 'etibar_6', name: 'Səidə Tahirova (X)', dates: 'X', ata: 'Ehtibar Tahirov', ana: 'X', story: '...', photos: [], children: [] },
+                                        { id: 'etibar_7', name: 'Nəhayət Tahirova (X)', dates: 'X', ata: 'Ehtibar Tahirov', ana: 'X', story: '...', photos: [], children: [] }
                                     ]
                                 },
                                 {
                                     id: 'ixtiyar', name: 'İxtiyar Tahirov', dates: 'X', ata: 'Ələşrəf Tahirov', ana: 'Rübabə Tahirova', story: '...', photos: [],
                                     children: [
-                                        { id: 'ixtiyar_1', name: 'Övlad 1', dates: 'X', ata: 'İxtiyar Tahirov', ana: 'X', story: '...', photos: [], children: [] },
-                                        { id: 'ixtiyar_2', name: 'Övlad 2', dates: 'X', ata: 'İxtiyar Tahirov', ana: 'X', story: '...', photos: [], children: [] },
-                                        { id: 'ixtiyar_3', name: 'Övlad 3', dates: 'X', ata: 'İxtiyar Tahirov', ana: 'X', story: '...', photos: [], children: [] }
+                                        { id: 'ixtiyar_1', name: 'Emin Tahirov', dates: 'X', ata: 'İxtiyar Tahirov', ana: 'X', story: '...', photos: [], children: [] },
+                                        { id: 'ixtiyar_2', name: 'Elvin Tahirov', dates: 'X', ata: 'İxtiyar Tahirov', ana: 'X', story: '...', photos: [], children: [] },
+                                        { id: 'ixtiyar_3', name: 'Malik Tahirova', dates: 'X', ata: 'İxtiyar Tahirov', ana: 'X', story: '...', photos: [], children: [] }
                                     ]
                                 },
                                 {
                                     id: 'ildirim', name: 'İldırım Tahirov', dates: 'X', ata: 'Ələşrəf Tahirov', ana: 'Rübabə Tahirova', story: '...', photos: [],
                                     children: [
-                                        { id: 'ildirim_1', name: 'Övlad 1', dates: 'X', ata: 'İldırım Tahirov', ana: 'X', story: '...', photos: [], children: [] },
-                                        { id: 'ildirim_2', name: 'Övlad 2', dates: 'X', ata: 'İldırım Tahirov', ana: 'X', story: '...', photos: [], children: [] },
-                                        { id: 'ildirim_3', name: 'Övlad 3', dates: 'X', ata: 'İldırım Tahirov', ana: 'X', story: '...', photos: [], children: [] },
-                                        { id: 'ildirim_4', name: 'Övlad 4', dates: 'X', ata: 'İldırım Tahirov', ana: 'X', story: '...', photos: [], children: [] },
-                                        { id: 'ildirim_5', name: 'Övlad 5', dates: 'X', ata: 'İldırım Tahirov', ana: 'X', story: '...', photos: [], children: [] },
-                                        { id: 'ildirim_6', name: 'Övlad 6', dates: 'X', ata: 'İldırım Tahirov', ana: 'X', story: '...', photos: [], children: [] }
+                                        { id: 'ildirim_1', name: 'Elşən Tahirov', dates: 'X', ata: 'İldırım Tahirov', ana: 'X', story: '...', photos: [], children: [] },
+                                        { id: 'ildirim_2', name: 'Yeganə Tahirova', dates: 'X', ata: 'İldırım Tahirov', ana: 'X', story: '...', photos: [], children: [] },
+                                        { id: 'ildirim_3', name: 'Aypara Tahirova (X)', dates: 'X', ata: 'İldırım Tahirov', ana: 'X', story: '...', photos: [], children: [] },
+                                        { id: 'ildirim_4', name: 'İlhamə Tahirova (X)', dates: 'X', ata: 'İldırım Tahirov', ana: 'X', story: '...', photos: [], children: [] },
+                                        { id: 'ildirim_5', name: 'Aytəkin Tahirova (X)', dates: 'X', ata: 'İldırım Tahirov', ana: 'X', story: '...', photos: [], children: [] },
+                                        { id: 'ildirim_6', name: 'Gültəkin Tahirova (X)', dates: 'X', ata: 'İldırım Tahirov', ana: 'X', story: '...', photos: [], children: [] }
                                     ]
                                 },
                                 {
                                     id: 'arzu', name: 'Arzu', dates: 'X', ata: 'Ələşrəf Tahirov', ana: 'Rübabə Tahirova', story: '...', photos: [],
                                     children: [
-                                        { id: 'arzu_1', name: 'Övlad 1', dates: 'X', ata: 'X', ana: 'Arzu', story: '...', photos: [], children: [] },
-                                        { id: 'arzu_2', name: 'Övlad 2', dates: 'X', ata: 'X', ana: 'Arzu', story: '...', photos: [], children: [] },
-                                        { id: 'arzu_3', name: 'Övlad 3', dates: 'X', ata: 'X', ana: 'Arzu', story: '...', photos: [], children: [] }
+                                        { id: 'arzu_1', name: 'Eyvaz Tahirova', dates: 'X', ata: 'X', ana: 'Arzu', story: '...', photos: [], children: [] },
+                                        { id: 'arzu_2', name: 'Təranə Tahirova (X)', dates: 'X', ata: 'X', ana: 'Arzu', story: '...', photos: [], children: [] },
+                                        { id: 'arzu_3', name: 'Nuranə Tahirova (X)', dates: 'X', ata: 'X', ana: 'Arzu', story: '...', photos: [], children: [] }
                                     ]
                                 }
 
