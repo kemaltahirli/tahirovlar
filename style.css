@@ -423,13 +423,31 @@ body {
     }
 }
 
+.feedback-container {
+    position: relative;
+    padding-bottom: 0;
+}
+
+.feedback-container::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(5, 5, 7, 0.72);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.feedback-container > * {
+    position: relative;
+    z-index: 1;
+}
+
 .site-footer {
     clear: both;
     width: 100%;
     padding: 20px 16px;
     margin-top: 32px;
     border-top: 1px solid rgba(255, 255, 255, 0.14);
-    background: rgba(8, 8, 10, 0.88);
     text-align: center;
 }
 
