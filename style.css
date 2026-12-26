@@ -442,13 +442,23 @@ body {
     z-index: 1;
 }
 
+.feedback-container {
+    margin-top: 150px;
+    padding: 80px 20px 0;
+    background: rgba(0, 0, 0, 0.4);
+    border-top: 1px solid rgba(255, 179, 71, 0.2);
+    backdrop-filter: blur(10px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
 .site-footer {
-    clear: both;
     width: 100%;
     padding: 20px 16px;
-    margin-top: 32px;
+    margin-top: 64px;
     border-top: 1px solid rgba(255, 255, 255, 0.14);
-    background: rgba(8, 8, 10, 0.88);
+    background: transparent;
     text-align: center;
 }
 
